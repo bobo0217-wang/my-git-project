@@ -36,7 +36,7 @@ def pace_per_km(distance_km, total_seconds):
     """平均配速：跑一公里需要幾秒。"""
     if not (math.isfinite(distance_km) and distance_km > 0) or total_seconds <= 0:
         raise ValueError("距離與時間都必須大於 0")
-    return total_seconds / distance_km
+    return total_seconds / (distance_km * 1.609)
 
 
 def predict_time(pace, target_km):
