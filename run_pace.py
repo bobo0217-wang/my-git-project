@@ -2,6 +2,7 @@
 
 DISTANCE_KM = 10
 TOTAL_SECONDS = 70 * 60  # 1 小時 10 分
+HALF_MARATHON_KM = 21.0975
 
 
 def format_time(seconds):
@@ -19,8 +20,14 @@ def pace_per_km(distance_km, total_seconds):
     return total_seconds / distance_km
 
 
+def predict_time(pace, target_km):
+    """用相同配速推算跑完目標距離需要幾秒。"""
+    return pace * target_km
+
+
 if __name__ == "__main__":
     pace = pace_per_km(DISTANCE_KM, TOTAL_SECONDS)
     print(f"距離：{DISTANCE_KM} 公里")
     print(f"時間：{format_time(TOTAL_SECONDS)}")
     print(f"平均配速：{format_time(pace)} /公里")
+    print(f"預估半馬完賽：{format_time(predict_time(pace, HALF_MARATHON_KM))}")
